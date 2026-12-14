@@ -1,0 +1,46 @@
+client: Jef Chaussures
+title: Conception d'une borne interactive
+order: 3
+cover:
+  src: ./images/jefapp-ref-big.jpg
+  alt: Miniature de l'interface de la borne interactive de Jef Chaussures
+hero:
+  src: ./images/jefapp-intro-big.jpg
+  alt: Aperçu de l'interface de la borne interactive de Jef Chaussures
+intro: La borne interactive de JEF Chaussures, installée au sein de boutiques physiques, a pour but d'étendre
+  l'offre présente, en donnant la possibilité aux clients de consulter et de commander via l'application
+  un modèle indisponible en magasin.
+sections:
+- title: Définition du périmètre et des fonctionnalités
+  text: Le périmètre du projet a été étudié avec les différentes parties prenantes afin de définir les
+    objectifs de l'application. Le but premier a été bien entendu la possibilité de consulter l'ensemble
+    du catalogue du client, y compris les modèles indisponibles en magasin. Le but second a été de pouvoir
+    commander en ligne un modèle directement via l'application, sans pour autant empiéter sur le rôle
+    de conseil des vendeurs en magasin.
+  images:
+  - src: ./images/jefapp-1-big.jpg
+    alt: Aperçu des wireframes de l'application de la borne interactive de JEF Chaussures
+- title: Conception de l'interface
+  text: 'Les interfaces du projet ont été étudiées pour une manipulation publique dans un contexte d''utilisation
+    au confort amoindri, en prenant soin d''instaurer des systèmes de navigation compréhensibles par tous,
+    avec des éléments cliquables faciles d''accès et rapidement repérables.
+
+
+    Un effort particulier a été apporté à la possibilité de réaliser une sélection de produits qui pourra
+    être retrouvée après qu''un autre utilisateur ait utilisé l''application.'
+  images:
+  - src: ./images/jefapp-2-big.jpg
+    alt: Aperçu de la page d'accueil de la borne interactive de Jef Chaussures
+  - src: ./images/jefapp-3-big.jpg
+    alt: Aperçu de la page liste de la borne interactive de Jef Chaussures
+  - src: ./images/jefapp-4-big.jpg
+    alt: Aperçu des filtres de la borne interactive de Jef Chaussures
+  - src: ./images/jefapp-5-big.jpg
+    alt: Aperçu d'une page produit de la borne interactive de Jef Chaussures
+  - src: ./images/jefapp-6-big.jpg
+    alt: Aperçu de la sélection d'une pointure de la borne interactive de Jef Chaussures
+  - src: ./images/jefapp-7-big.jpg
+    alt: Aperçu de l'envoi par email d'un produit de la borne interactive de Jef Chaussures
+  links:
+  - label: Accéder au prototype
+    url: http://projets.gregoiredierendonck.fr/jef-application/index.html

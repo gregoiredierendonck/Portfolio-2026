@@ -1,0 +1,35 @@
+client: Innovation City Ruhr
+title: Conception de l'application
+order: 8
+cover:
+  src: ./images/icr-ref-big.jpg
+  alt: Miniature de l'application Innovation City Ruhr
+hero:
+  src: ./images/icr-intro-big.jpg
+  alt: Aperçu d'une page de l'application Zukunfthaus d'Innovation City Ruhr
+intro: Zukunfthaus est le nom d'une application tablette développée par l'entreprise Innovation City Ruhr,
+  distribuée aux visiteurs d'un salon de l'habitat écologique en Allemagne, présentant au public les technologies
+  utilisées dans des habitats-types sélectionnés.
+sections:
+- title: Conception de l'interface
+  text: 'L''interface a été conçue pour pouvoir naviguer de manière ludique au travers de vues 3D de bâtiments
+    sur lesquels sont représentées les différentes technologies utilisées. Un simple clic sur ces points
+    permet d''obtenir des informations sur la nature de la technologie, mais également sur la manière
+    de l''installer et de se la procurer.
+
+
+    L''ensemble des interfaces a été optimisé de manière à en faciliter l''utilisation en situation de
+    mouvement et dans des conditions d''attention diminuées.'
+  images:
+  - src: ./images/icr-n1-big.jpg
+    alt: Aperçu de la page d'accueil d'application d'Innovation City Ruhr
+  - src: ./images/icr-n2-big.jpg
+    alt: Aperçu de la page de présentation de la maison familiale
+  - src: ./images/icr-n3-big.jpg
+    alt: Aperçu de la page de présentation de l'immeuble
+  - src: ./images/icr-n4-big.jpg
+    alt: Aperçu d'un zoom sur une technologie utilisée
+  - src: ./images/icr-n5-big.jpg
+    alt: Aperçu de la liste complète des technologies utilisées
+  - src: ./images/icr-n6-big.jpg
+    alt: Aperçu de la liste complète des marques partenaires

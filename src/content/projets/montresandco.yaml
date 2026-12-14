@@ -1,0 +1,68 @@
+client: Montres & Co
+title: Optimisation de la page produit
+order: 1
+cover:
+  src: ./images/mco-ref-big.jpg
+  alt: Miniature du projet Montres & Co
+hero:
+  src: ./images/mco-intro-big.jpg
+  alt: Aperçu de la page produit de Montres & Co
+intro: Dans le cadre de l'optimisation continue du site e-commerce Montres & Co, une attention particulière
+  a été portée à la page produit. Plusieurs améliorations y ont été ajoutées successivement et évaluées
+  grâce à la mise en place de tests A/B.
+sections:
+- title: Analyse de la solution existante
+  text: 'Une étude des comportements utilisateurs (analyse quantitative, clics, heatmaps, scroll, ...)
+    sur la page produit a permis de détecter le rôle primordial des propositions de coloris et tailles
+    similaires d’un produit. La mise en page actuelle présentait quelques points faibles :
+
+
+    <ol class="list"> <li>Le module était présenté en pleine largeur sous le bouton d’ajout au panier,
+    trop bas dans la page. La distinction entre les coloris et les tailles disponibles était rendue complexe.</li>
+    <li>La structure mise en place repoussait trop bas dans la page le cross-selling, très rarement vu
+    par les utilisateurs, et donc inutilisé.</li> </ol>'
+  images:
+  - src: ./images/mco-1-big.jpg
+    alt: Aperçu de l'ancienne page produit du site Montres & Co
+- title: Propositions d'améliorations
+  text: 'Afin de pallier ces problèmes, un certain nombre d’améliorations à été proposée :
+
+
+    <ol class="list"> <li>Les coloris disponibles sont placés au-dessus du bouton d’ajout au panier et
+    la présentation sous forme de miniatures est conservée.</li> <li>Les tailles disponibles, pour plus
+    de clarté, sont présentées sous forme de texte (diamètre en mm), au-dessus du bouton d’ajout au panier.</li>
+    <li>Un lien permettant d’accéder directement au détail des caractéristiques est mis en avant avant
+    le bouton d’ajout au panier.</li> <li>Le cross-selling est remonté directement sous le bouton d’ajout
+    au panier, en pleine largeur, à la place des éléments déplacés.</li> <li>Puisque repoussée dans la
+    page, la zone de la description et des caractéristiques sont redesignées pour en simplifier la lecture,
+    et un bouton d’ajout au panier y est ajouté.</li> </ol>'
+  images:
+  - src: ./images/mco-2-big.jpg
+    alt: Aperçu de la nouvelle page produit optimisée du site Montres & Co
+- title: Évaluation des optimisations avec des tests A/B
+  text: 'Un roadmap a été rédigé de manière à mettre en œuvre successivement et dans un ordre logique
+    les différentes améliorations, dont les résultats ont été évalués grâce aux tests A/B. Il a ainsi
+    été possible d''apprécier au fur et à mesure l''impact de ces modifications, et de réévaluer la cohérence
+    des tests suivants.
+
+
+    Pour chacun des tests, plusieurs KPI ont été définis afin d’observer le résultat des tests sous différents
+    angles et de cibler leurs effets de bords éventuels.
+
+
+    Voici quelques résultats obtenus :'
+  list:
+  - une hausse de <strong class="keynumber">+28%</strong> <strong>de pages produits consultées</strong>
+    dont +234% depuis les coloris et tailles disponibles
+  - une hausse de <strong class="keynumber">+1,5%</strong> <strong>d'ajout au panier</strong> dont +146%
+    depuis les coloris et tailles disponibles
+  - une hausse de <strong class="keynumber">+8%</strong> <strong>de taux de conversion</strong> grâce
+    à une augmentation de +7% du nombre de transactions
+  after: La nouvelle version, parce que plus performante, a été mise en place de manière définitive à
+    la suite de ces tests.
+  images:
+  - src: ./images/mco-3-big.jpg
+    alt: Aperçu du roadmap des test A/B menés sur le site Montres & Co
+  links:
+  - label: Voir la page produit
+    url: https://www.montresandco.com/p/montre-tissot-t0356171605100.html

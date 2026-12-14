@@ -1,0 +1,860 @@
+---
+import Base from '../layouts/Base.astro';
+import {
+  site,
+  pitch,
+  about,
+  motto,
+  expertises,
+  competences,
+  experiences,
+  formations,
+  personnalite,
+} from '../data/site';
+import signature from '../assets/cv/signature.svg';
+import gBody from '../assets/cv/g-body.svg';
+import gDot from '../assets/cv/g-dot.svg';
+
+const vars = [
+  `--g-url: url("${signature.src}")`,
+  `--g-body: url("${gBody.src}")`,
+  `--g-dot: url("${gDot.src}")`,
+].join(';');
+const years = (d?: string) => d?.split('/').pop();
+---
+
+<Base>
+  <div class="page" style={vars}>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+
+    <!-- Le grand « G. » de fond : discret, il passe du flou au net en grossissant
+         pendant le défilement, puis s'efface à l'arrivée de la section Parcours. -->
+    <span class="bg-g" aria-hidden="true" data-bg-g><span class="g-mark"></span></span>
+
+    <header class="topbar wrap">
+      <a class="logo" href="/" aria-label={`${site.name}, accueil`}>
+        <span class="mask logo-body" aria-hidden="true"></span>
+        <span class="mask logo-dot" aria-hidden="true"></span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul>
+          <li><a href="#expertises">Expertises</a></li>
+          <li><a href="#parcours">Parcours</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenu">
+      <!-- En-tête -->
+      <section class="hero">
+        <div class="wrap">
+          <h1>
+            <span class="h-name">{site.name}</span>
+            <span class="h-role">
+              <span class="line"><span>Lead UX&#8202;/&#8202;UI</span></span>
+              <span class="line"><em>designer</em></span>
+            </span>
+          </h1>
+          <p class="hero-meta">
+            {site.tagline}<span class="hero-meta-sep" aria-hidden="true">•</span>{site.experience}
+          </p>
+          <p class="pitch">{pitch}</p>
+          <div class="ctas">
+            <a class="button button--solid" href={site.cv} download>Télécharger mon CV</a>
+            <a class="button" href="#contact">Me contacter</a>
+            {
+              site.linkedin && (
+                <a class="button" href={site.linkedin} target="_blank" rel="me noopener">
+                  LinkedIn<span class="visually-hidden"> (nouvel onglet)</span>
+                </a>
+              )
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- À propos -->
+      <section class="band" aria-labelledby="about-title">
+        <div class="wrap split">
+          <h2 id="about-title" class="section-title">En quelques <em>mots</em></h2>
+          <div class="about-text">
+            {about.map((p, i) => <p class:list={{ lead: i === 0 }}>{p}</p>)}
+            <p class="motto">{motto}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Expertises -->
+      <section class="band" id="expertises" aria-labelledby="exp-title">
+        <div class="wrap split">
+          <h2 id="exp-title" class="section-title">Mes <em>expertises</em></h2>
+          <ul class="expertise-list">
+            {
+              expertises.map((e) => (
+                <li>
+                  <span class="expertise-dot" aria-hidden="true">*</span>
+                  <h3 class="expertise-title">{e.title}</h3>
+                  <p class="expertise-text">{e.text}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- Compétences -->
+      <section class="band" aria-labelledby="skills-title">
+        <div class="wrap stack">
+          <h2 id="skills-title" class="section-title"><em>Compétences</em> & outils</h2>
+          <div class="skill-groups">
+            {
+              competences.map((g) => (
+                <div class="skill-group">
+                  <h3 class="skill-group-title">{g.group}</h3>
+                  <ul>
+                    {g.items.map((i) => (
+                      <li>{i}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- Parcours (blanc) : le « G. » de fond s'efface ici -->
+      <section class="band band--white" id="parcours" aria-labelledby="career-title" data-parcours>
+        <div class="wrap split split--wide">
+          <h2 id="career-title" class="section-title"><em>Parcours</em></h2>
+          <ol class="career-list">
+            {
+              experiences.map((e) => (
+                <li class="job">
+                  <p class="job-years">
+                    {e.start ? (
+                      <>
+                        <span class="visually-hidden">De {e.start} à {e.end}</span>
+                        <span aria-hidden="true">
+                          {years(e.start)}&#8202;–&#8202;{years(e.end)}
+                        </span>
+                      </>
+                    ) : (
+                      'En parallèle'
+                    )}
+                  </p>
+                  <div class="job-main">
+                    <h3 class="job-title">{e.title}</h3>
+                    <p class="job-company">
+                      {e.company}, {e.place}
+                    </p>
+                    <p class="job-context">{e.context}</p>
+                    <details class="job-tasks">
+                      <summary>
+                        {e.tasks.length > 1 ? `Voir les ${e.tasks.length} réalisations` : 'Voir la réalisation'}
+                      </summary>
+                      <ul>
+                        {e.tasks.map((t) => (
+                          <li>{t}</li>
+                        ))}
+                      </ul>
+                    </details>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </section>
+
+      <!-- Formations et personnalité -->
+      <section class="band" aria-label="Formations et personnalité">
+        <div class="wrap duo">
+          <div>
+            <h2 class="section-title"><em>Formations</em></h2>
+            <ul class="plain-list">
+              {
+                formations.map((f) => (
+                  <li>
+                    <strong>{f.title}</strong>
+                    <span>
+                      {f.detail ? `${f.detail}, ` : ''}
+                      {f.year}
+                    </span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <div>
+            <h2 class="section-title"><em>Personnalité</em></h2>
+            <ul class="plain-list">{personnalite.map((p) => <li>{p}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Contact : bloc bleu foncé, le « G. » en filigrane -->
+    <footer class="contact" id="contact">
+      <span class="g-mark contact-g" aria-hidden="true"></span>
+      <div class="wrap contact-inner">
+        <h2 class="contact-title">Un projet, une mission, <em>une question&nbsp;?</em></h2>
+        <a class="contact-mail" href={`mailto:${site.email}`}>
+          {site.email.split('@')[0]}@<wbr />{site.email.split('@')[1]}
+        </a>
+        <ul class="contact-links">
+          <li><a href={`tel:${site.phoneHref}`}>{site.phone}</a></li>
+          <li><a href={site.cv} download>Télécharger mon CV (PDF)</a></li>
+          {
+            site.linkedin && (
+              <li>
+                <a href={site.linkedin} target="_blank" rel="me noopener">
+                  LinkedIn<span class="visually-hidden"> (nouvel onglet)</span>
+                </a>
+              </li>
+            )
+          }
+        </ul>
+        <p class="contact-foot">{site.name}, {site.role}, {site.city}</p>
+      </div>
+    </footer>
+  </div>
+</Base>
+
+<script>
+  // Grand « G. » de fond : légère parallaxe (il remonte trois fois moins vite
+  // que la page et grossit à peine), puis disparition à l'arrivée du Parcours.
+  const g = document.querySelector<HTMLElement>('[data-bg-g]');
+  const parcours = document.querySelector<HTMLElement>('[data-parcours]');
+  if (g && parcours) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let ticking = false;
+    const clamp = (v: number) => Math.min(1, Math.max(0, v));
+    const update = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      const top = parcours.getBoundingClientRect().top + window.scrollY;
+      const travel = Math.max(1, top - vh);
+      const p = clamp(window.scrollY / travel);
+      const fade = clamp((window.scrollY - (top - vh)) / (vh * 0.6));
+      if (!reduce.matches) {
+        g.style.setProperty('--shift', `${(-window.scrollY / 3).toFixed(1)}px`);
+        g.style.setProperty('--scale', (1 + 0.08 * p).toFixed(3));
+      }
+      g.style.setProperty('--fade', (1 - fade).toFixed(3));
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    requestAnimationFrame(() => g.classList.add('is-ready'));
+  }
+</script>
+
+<style>
+  /* Les fonds des sections sont sous le grand « G. », les contenus au-dessus */
+  .wrap {
+    position: relative;
+    z-index: 1;
+  }
+
+  .band {
+    padding-block: clamp(4rem, 10vw, 7.5rem);
+  }
+
+  .hero + .band,
+  .band + .band {
+    border-top: 1.5px solid var(--navy);
+  }
+
+  /* Seule la section Parcours est sur fond blanc */
+  .band--white,
+  .band--white + .band {
+    border-top: 0;
+  }
+
+  .band--white {
+    background: var(--white);
+  }
+
+  /* Titre au-dessus, contenu sur toute la largeur */
+  .stack {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+  }
+
+  /* Titre à gauche, contenu à droite */
+  .split {
+    display: grid;
+    gap: 2rem;
+  }
+
+  @media (min-width: 60rem) {
+    .split {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+      gap: 4rem;
+      align-items: start;
+    }
+  }
+
+  /* Parcours : colonne de titre plus étroite, contenu plus large */
+  @media (min-width: 60rem) {
+    .split--wide {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 10fr);
+      gap: 3rem;
+    }
+  }
+
+  /* ---------- Grand « G. » de fond ---------- */
+  /* Parallaxe : le « G. » remonte plus lentement que la page et grossit à peine */
+  .bg-g {
+    display: block;
+    position: fixed;
+    z-index: 0;
+    top: 50%;
+    right: -24vw;
+    width: min(112vw, 72rem);
+    color: var(--navy);
+    pointer-events: none;
+    opacity: 0;
+    translate: 0 calc(-50% + var(--shift, 0px));
+    scale: var(--scale, 1);
+    transition: opacity 1.2s ease;
+  }
+
+  .bg-g.is-ready {
+    opacity: calc(0.06 * var(--fade, 1));
+    transition: opacity 0.2s linear;
+  }
+
+  @media (max-width: 47.99rem) {
+    .bg-g {
+      right: -45vw;
+      width: 140vw;
+    }
+  }
+
+  /* ---------- Barre du haut et logo ---------- */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1.25rem;
+  }
+
+  .logo {
+    position: relative;
+    display: block;
+    width: 2.75rem;
+    aspect-ratio: 77 / 67;
+    color: var(--navy);
+  }
+
+  .logo .mask {
+    position: absolute;
+    inset: 0;
+  }
+
+  .logo-body {
+    --mask: var(--g-body);
+    transform-origin: 42% 55%;
+  }
+
+  .logo-dot {
+    --mask: var(--g-dot);
+    transform-origin: 91% 88%;
+  }
+
+  /* Au survol : le G pivote puis revient avec un effet ressort, le point rebondit */
+  .logo:hover .logo-body,
+  .logo:focus-visible .logo-body {
+    animation: logo-spin 0.75s cubic-bezier(0.3, 0.6, 0.3, 1);
+  }
+
+  .logo:hover .logo-dot,
+  .logo:focus-visible .logo-dot {
+    animation: logo-bounce 0.6s cubic-bezier(0.3, 0.6, 0.3, 1) 0.12s;
+  }
+
+  @keyframes logo-spin {
+    0% { rotate: 0deg; }
+    40% { rotate: -24deg; }
+    70% { rotate: 7deg; }
+    100% { rotate: 0deg; }
+  }
+
+  @keyframes logo-bounce {
+    0%, 100% { translate: 0 0; scale: 1; }
+    35% { translate: 0 -38%; scale: 1.1; }
+    60% { translate: 0 0; scale: 0.92 1.05; }
+    80% { translate: 0 -10%; }
+  }
+
+  .topbar ul {
+    display: flex;
+    gap: clamp(1rem, 3vw, 2.25rem);
+    list-style: none;
+    padding: 0;
+  }
+
+  .topbar nav a {
+    font-weight: 500;
+    text-decoration: none;
+    padding-block: 0.4rem;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+    transition: background-size 0.25s;
+  }
+
+  .topbar nav a:hover {
+    background-size: 100% 1.5px;
+  }
+
+  /* ---------- En-tête ---------- */
+  .hero {
+    padding-block: clamp(3rem, 9vw, 6.5rem) clamp(5rem, 12vw, 9rem);
+  }
+
+  h1 {
+    display: grid;
+    gap: clamp(0.75rem, 2vw, 1.25rem);
+  }
+
+  .h-name {
+    font-size: clamp(1.35rem, 3vw, 2.2rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .h-role {
+    display: grid;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(4.4rem, 18.5vw, 12.5rem);
+    letter-spacing: -0.02em;
+    line-height: 0.86;
+  }
+
+  .h-role em {
+    font-style: italic;
+    padding-left: 0.04em;
+  }
+
+  /* Chaque ligne du poste monte depuis un masque, l'une après l'autre */
+  .h-role .line {
+    display: block;
+    overflow: hidden;
+    /* marge basse pour ne pas couper les jambages (le « g » de designer) */
+    padding-bottom: 0.25em;
+    margin-bottom: -0.25em;
+  }
+
+  .h-role .line > * {
+    display: inline-block;
+    animation: rise-line 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .h-role .line:nth-child(1) > * { animation-delay: 0.12s; }
+  .h-role .line:nth-child(2) > * { animation-delay: 0.24s; }
+
+  /* Poste complémentaire et expérience : simple ligne de texte */
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.7rem;
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+    font-size: clamp(1.15rem, 1.6vw, 1.3rem);
+    font-weight: 500;
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s both;
+  }
+
+  .hero-meta-sep {
+    font-family: var(--serif);
+    font-size: 1.6em;
+    line-height: 1;
+    translate: 0 -0.04em;
+  }
+
+  .pitch {
+    margin-top: 1.5rem;
+    max-width: 32rem;
+    font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+    line-height: 1.5;
+    color: var(--ink-soft);
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s both;
+  }
+
+  .ctas {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.6s both;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(1rem); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes rise-line {
+    from { transform: translateY(105%); }
+    to { transform: none; }
+  }
+
+  /* ---------- À propos ---------- */
+  .about-text {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 44rem;
+  }
+
+  .about-text p {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+  }
+
+  .about-text .motto {
+    margin-top: 0.5rem;
+    font-size: clamp(1.15rem, 1.6vw, 1.3rem);
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .about-text .lead {
+    font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+  }
+
+  /* ---------- Expertises ---------- */
+  .expertise-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .expertise-list li {
+    position: relative;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid rgba(38, 50, 112, 0.25);
+    transition: padding-left 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .expertise-list li:first-child {
+    padding-top: 0;
+  }
+
+  .expertise-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+
+  .expertise-text {
+    margin-top: 0.35rem;
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+  }
+
+  /* Au survol, un gros point en Instrument Serif apparaît devant l'expertise */
+  .expertise-dot {
+    position: absolute;
+    left: 0;
+    top: 1.25rem;
+    font-family: var(--serif);
+    font-size: clamp(3.4rem, 7.5vw, 5.5rem);
+    line-height: 0.8;
+    /* l'astérisque est dessiné haut dans la police : on le recentre sur le titre */
+    translate: 0 0.24em;
+    opacity: 0;
+    scale: 0.2;
+    rotate: -90deg;
+    transition: opacity 0.25s, scale 0.4s cubic-bezier(0.3, 1.6, 0.5, 1), rotate 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+
+  .expertise-list li:first-child .expertise-dot {
+    top: 0;
+  }
+
+  @media (hover: hover) {
+    .expertise-list li:hover {
+      padding-left: 2.8rem;
+    }
+    .expertise-list li:hover .expertise-dot {
+      opacity: 1;
+      scale: 1;
+      rotate: 0deg;
+    }
+  }
+
+  /* ---------- Compétences ---------- */
+  .skill-groups {
+    display: grid;
+    gap: 3rem clamp(2rem, 5vw, 4.5rem);
+  }
+
+  @media (min-width: 44rem) {
+    .skill-groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 68rem) {
+    .skill-groups {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .skill-group-title {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 2.1rem;
+    line-height: 1.1;
+    padding-bottom: 0.6rem;
+    margin-bottom: 1.1rem;
+    border-bottom: 1.5px solid var(--navy);
+  }
+
+  .skill-group ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  /* Puces : un point en Instrument Serif */
+  .skill-group li {
+    position: relative;
+    padding-left: 1.4rem;
+    line-height: 1.45;
+  }
+
+  .skill-group li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    top: -0.12em;
+    font-family: var(--serif);
+    font-size: 1.5em;
+    line-height: 1;
+  }
+
+  /* ---------- Parcours ---------- */
+  .career-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .job {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1.75rem;
+    border-bottom: 1px solid rgba(38, 50, 112, 0.2);
+  }
+
+  .job:first-child {
+    padding-top: 0;
+  }
+
+  .job-years {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.6rem;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .job-title {
+    font-size: clamp(1.2rem, 2vw, 1.45rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  .job-company {
+    font-weight: 500;
+  }
+
+  .job-context {
+    margin-top: 0.6rem;
+    max-width: 52rem;
+    color: var(--ink-soft);
+  }
+
+  .job-tasks {
+    margin-top: 0.85rem;
+  }
+
+  .job-tasks summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-weight: 500;
+    list-style: none;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .job-tasks summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Icône « + » dessinée avec deux traits : à l'ouverture, le trait vertical
+     se rétracte et il ne reste que « − » */
+  .job-tasks summary::after {
+    content: '';
+    flex: none;
+    width: 1.35rem;
+    height: 1.35rem;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    background:
+      linear-gradient(currentColor, currentColor) center / 0.6rem 1.5px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 1.5px 0.6rem no-repeat;
+    transition: background-size 0.25s ease;
+  }
+
+  .job-tasks[open] summary::after {
+    background-size:
+      0.6rem 1.5px,
+      1.5px 0;
+  }
+
+  .job-tasks ul {
+    margin-top: 0.9rem;
+    padding-left: 1.15em;
+    display: grid;
+    gap: 0.5rem;
+    max-width: 52rem;
+    color: var(--ink-soft);
+  }
+
+  .job-tasks[open] ul {
+    animation: rise 0.35s ease-out both;
+  }
+
+  @media (max-width: 34rem) {
+    .job {
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+  }
+
+  /* ---------- Formations et personnalité ---------- */
+  .duo {
+    display: grid;
+    gap: 3.5rem 4rem;
+  }
+
+  @media (min-width: 48rem) {
+    .duo {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .plain-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 1.75rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .plain-list li {
+    display: grid;
+    font-size: 1.15rem;
+    line-height: 1.4;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(38, 50, 112, 0.25);
+  }
+
+  .plain-list strong {
+    font-weight: 600;
+  }
+
+  .plain-list span {
+    color: var(--ink-soft);
+    font-size: 1rem;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact {
+    position: relative;
+    overflow: hidden;
+    background: var(--navy);
+    color: var(--light);
+    padding-block: clamp(4rem, 10vw, 7.5rem) 2rem;
+  }
+
+  .contact-g {
+    position: absolute;
+    right: -6vw;
+    bottom: -4vw;
+    width: min(70vw, 44rem);
+    color: #34417f;
+  }
+
+  .contact-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1;
+  }
+
+  .contact-mail {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-size: clamp(1.6rem, 5vw, 4.25rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 3px no-repeat;
+    padding-bottom: 0.1em;
+    transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .contact-mail:hover {
+    background-size: 100% 3px;
+    color: var(--white);
+  }
+
+  .contact-links {
+    list-style: none;
+    padding: 0;
+    margin-top: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2.5rem;
+    font-size: 1.2rem;
+  }
+
+  .contact-links a:hover {
+    color: var(--white);
+  }
+
+  .contact-foot {
+    margin-top: clamp(4rem, 10vw, 6rem);
+    padding-top: 1.25rem;
+    border-top: 1px solid #3d4a88;
+    font-size: 0.9rem;
+    color: #b4bbdb;
+  }
+</style>

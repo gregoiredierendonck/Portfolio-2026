@@ -1,0 +1,51 @@
+client: La Redoute
+title: Conception du site corporate
+order: 6
+cover:
+  src: ./images/laredoute-ref-big.jpg
+  alt: Miniature de la page d'accueil du site corporate de La Redoute
+hero:
+  src: ./images/laredoute-intro-big.jpg
+  alt: Aperçu de la page d'accueil du site corporate de La Redoute
+intro: La Redoute a souhaité rassembler au sein d'un site unique son site de présentation de l'entreprise,
+  celui dédié à la presse ainsi que celui dédié au recrutement. Un travail de conception mené en amont
+  du projet nous a permis de guider plus efficacement le client vers une solution efficace et mieux adaptée
+  à ses utilisateurs finaux.
+sections:
+- title: Conseil, organisation des contenus et sitemap
+  text: 'Suite à un ensemble de réunions entre les parties prenantes du projet, ayant pour but de cibler
+    et de comprendre les besoins et les attentes de notre client mais également de ses utilisateurs finaux,
+    un travail de conseil et d''organisation des contenus a été entrepris : il a permis de clarifier le
+    message, de simplifier la découverte et la recherche de contenus pour l''utilisateur.
+
+
+    L''étude d''un sitemap a également été entreprise pour optimiser les manières de naviguer entre les
+    différents contenus du site.'
+  images:
+  - src: ./images/laredoute-1-big.jpg
+    alt: Aperçu du sitemap du site de La Redoute
+- title: Wireframing du site final
+  text: Un wireframe complet du site a été réalisé en version desktop et mobile, afin d'étudier efficacement
+    avec notre client et nos équipes internes la manière d'organiser les contenus et les fonctionnalités
+    au sein des pages. Cet outil a permis d'identifier et de résoudre rapidement un certain nombre de
+    problèmes sans être influencé par le style graphique étudié dans un second temps sur la base du wireframe.
+  images:
+  - src: ./images/laredoute-n2-big.jpg
+    alt: Aperçu du wireframe de la page d'accueil du site de La Redoute
+  - src: ./images/laredoute-n3-big.jpg
+    alt: Aperçu de la page d'accueil du site de La Redoute
+  - src: ./images/laredoute-n4-big.jpg
+    alt: Aperçu du wireframe de la page d'offres d'emploi du site de La Redoute
+  - src: ./images/laredoute-n5-big.jpg
+    alt: Aperçu de la page d'offres d'emploi du site de La Redoute
+  - src: ./images/laredoute-n6-big.jpg
+    alt: Aperçu de différents wireframes du site mobile de La Redoute
+  - src: ./images/laredoute-n7-big.jpg
+    alt: Aperçu de différentes pages du site mobile de La Redoute
+  links:
+  - label: Accéder au wireframe desktop
+    url: https://collaborate.uxpin.com/77e2b35e6d53db7539514600c74a71facd9c808c#/pages/20689427?mode=c
+  - label: Accéder au wireframe mobile
+    url: https://collaborate.uxpin.com/f96d3849144881a347ddd00ffa1f98611bdfc140#/pages/21004552?mode=c
+  - label: Visiter le site
+    url: http://www.laredoute-corporate.com/fr

@@ -1,0 +1,47 @@
+client: Jef Chaussures
+title: Refonte du checkout
+order: 2
+cover:
+  src: ./images/jefcheckout-ref-big.jpg
+  alt: Miniature du projet de refonte du checkout de Jef Chaussures
+hero:
+  src: ./images/jefcheckout-intro-big.jpg
+  alt: Aperçu du projet de refonte du checkout de Jef Chaussures
+intro: L'analyse des parcours utilisateurs de jefchaussures.com, site de vente en ligne de chaussures,
+  a permis de déceler un nombre important d'abandons à l'étape du choix de connexion ou de création de
+  compte dans le checkout, sur desktop comme sur mobile. Une refonte de ce checkout a été entreprise dans
+  le but de réduire ces fuites.
+sections:
+- title: Étude de scénarios
+  text: 'Un important point de fuites a été décelé entre la page panier et le checkout, à l''étape du
+    choix de connexion ou de création de compte. En effet, alors qu''auparavant tout était mis en œuvre
+    pour créer une expérience émotionnelle et accompagnée, cette étape crée une déconnexion dans l''esprit
+    des utilisateurs (j''ai d''ailleurs rédigé <a href="http://www.siliconsalad.com/blog/e-commerce-barriere-login-checkout/">un
+    article</a> à ce propos).
+
+
+    Différents scénarios ont été conçus pour supprimer cette barrière, certains déplaçant l''étape plus
+    en aval dans le tunnel de commande, à un moment où l''utilisateur est plus impliqué dans le processus,
+    d''autres où l''étape est découpée et intégrée de manière plus transparente, à des moments où elle
+    sera ressentie comme plus acceptable par l''utilisateur.'
+  images:
+  - src: ./images/jefcheckout-1-big.jpg
+    alt: Aperçu de l'étude de scénarios de checkout pour le site de JEF Chaussures
+- title: Conception du scénario retenu
+  text: Le scénario retenu a donné naissance à un travail de conception des interfaces plus détaillé,
+    avec pour but de simplifier, écran par écran, la tâche de l'utilisateur à tout moment. L'ensemble
+    des fonctionnalités proposées par notre client a donc été agencé et ordonné au sein de pages simples
+    à déchiffrer et à utiliser, dans lesquelles la navigation et la complétion de formulaires sont optimisées
+    au maximum.
+  images:
+  - src: ./images/jefcheckout-2-big.jpg
+    alt: Aperçu de 3 pages du checkout de JEF Chaussures
+  - src: ./images/jefcheckout-3-big.jpg
+    alt: Aperçu des modes de paiement du checkout de JEF Chaussures
+- title: Prototypage du nouveau checkout
+  text: Afin de pouvoir tester la nouvelle solution mise en place, dans le but d'y détecter d'éventuelles
+    failles à optimiser, un prototype du nouveau checkout a été réalisé à moindre frais, et partagé avec
+    l'ensemble des parties prenantes du projet.
+  links:
+  - label: Accéder au prototype
+    url: http://projets.gregoiredierendonck.fr/jef-checkout/index.html
