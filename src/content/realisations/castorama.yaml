@@ -11,9 +11,9 @@ mission: Recherche utilisateur
 order: 3
 
 cover:
-  src: ./images/castorama/livrable-p7.jpg
-  alt: Version gagnante du menu de navigation Castorama, sur desktop et sur mobile
-  caption: Version gagnante du menu de navigation, desktop et mobile
+  src: ./images/castorama/livrable-p5.jpg
+  alt: Dendrogramme et matrice de regroupements issus de l’outil d’analyse du tri de cartes
+  caption: Interface d’analyse de l’outil de tri de cartes (via l’outil provenbyusers.com)
 
 intro:
   - Castorama avait réalisé un travail de refonte de son menu de navigation principale en concevant trois versions de celui-ci, et a fait appel à moi pour identifier la version la plus performante auprès d’utilisateurs réels.

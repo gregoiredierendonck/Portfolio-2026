@@ -1,0 +1,150 @@
+---
+// Carte d'accès à une réalisation (accueil et rubrique Projets).
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  projet: CollectionEntry<'realisations'>;
+  /** niveau du titre selon la page (h3 sous une section, h2 sur la rubrique) */
+  level?: 'h2' | 'h3';
+}
+
+const { projet, level = 'h3' } = Astro.props;
+const p = projet.data;
+const Title = level;
+---
+
+<article class="card">
+  <a class="card-link" href={`/realisations/${projet.id}/`}>
+    <span class="card-visual">
+      <Image
+        src={p.cover.src}
+        alt=""
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 60rem) 34rem, 100vw"
+      />
+    </span>
+    <span class="card-body">
+      {
+        p.logo ? (
+          <Image class="card-logo" src={p.logo.src} alt={p.logo.alt} widths={[200, 400]} sizes="8rem" />
+        ) : (
+          <span class="card-client">{p.client}</span>
+        )
+      }
+      <Title class="card-title">
+        {p.title}
+        {p.titleEnd && <em> {p.titleEnd}</em>}
+      </Title>
+      <span class="card-meta">
+        {p.role}
+        {p.mission && (
+          <>
+            <span class="sep" aria-hidden="true">•</span>
+            {p.mission}
+          </>
+        )}
+      </span>
+    </span>
+  </a>
+</article>
+
+<style>
+  .card {
+    display: flex;
+  }
+
+  .card-link {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background: var(--white);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    text-decoration: none;
+    transition: translate 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .card-visual {
+    display: block;
+    overflow: hidden;
+    background: var(--pale);
+    aspect-ratio: 16 / 10;
+  }
+
+  .card-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+    transition: scale 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .card-body {
+    display: grid;
+    justify-items: start;
+    gap: 0.75rem;
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+
+  .card-logo {
+    width: auto;
+    height: auto;
+    max-width: 8rem;
+    max-height: 2.2rem;
+  }
+
+  .card-client {
+    font-weight: 600;
+  }
+
+  .card-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  .card-title em {
+    font-style: italic;
+  }
+
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .sep {
+    font-family: var(--serif);
+    font-size: 1.4em;
+    line-height: 1;
+  }
+
+  /* Survol : la carte se soulève légèrement et le visuel se rapproche */
+  @media (hover: hover) {
+    .card-link:hover {
+      translate: 0 -4px;
+    }
+
+    .card-link:hover .card-visual img {
+      scale: 1.04;
+    }
+
+    .card-link:hover .card-title {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.12em;
+    }
+  }
+
+  .card-link:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 4px;
+  }
+</style>

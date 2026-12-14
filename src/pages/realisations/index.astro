@@ -1,0 +1,110 @@
+---
+// Rubrique « Projets » : liste de toutes les réalisations.
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteContact from '../../components/SiteContact.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import signature from '../../assets/cv/signature.svg';
+
+const projets = (await getCollection('realisations', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const vars = `--g-url: url("${signature.src}")`;
+---
+
+<Base
+  title="Projets"
+  description="Une sélection de projets menés par Grégoire Dierendonck, Lead UX / UI designer : recherche utilisateur, conception d’interfaces et stratégie UX."
+>
+  <div class="page" style={vars}>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <SiteHeader current="projets" />
+
+    <main id="contenu">
+      <section class="hero">
+        <span class="g-mark hero-g" aria-hidden="true"></span>
+        <div class="wrap">
+          <a class="back" href="/">Retour à l’accueil</a>
+          <h1>Mes <em>projets</em></h1>
+          <p class="lead">
+            Une sélection de missions récentes, de la recherche utilisateur à la conception
+            d’interfaces, pour des enseignes du retail comme pour des outils métier complexes.
+          </p>
+        </div>
+      </section>
+
+      <section class="band" aria-label="Liste des projets">
+        <div class="wrap grid">
+          {projets.map((projet) => <ProjectCard projet={projet} level="h2" />)}
+        </div>
+      </section>
+    </main>
+
+    <SiteContact />
+  </div>
+</Base>
+
+<style>
+  .wrap {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero {
+    position: relative;
+    overflow-x: clip;
+    padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .hero-g {
+    position: absolute;
+    right: -18vw;
+    top: -4rem;
+    width: min(70vw, 52rem);
+    color: var(--navy);
+    opacity: 0.06;
+  }
+
+  .back {
+    display: inline-block;
+    margin-bottom: clamp(2rem, 5vw, 3rem);
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(3.5rem, 11vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+  }
+
+  h1 em {
+    font-style: italic;
+  }
+
+  .lead {
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+    max-width: 36rem;
+    font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .band {
+    padding-block: 0 clamp(5rem, 10vw, 7rem);
+  }
+
+  .grid {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  @media (min-width: 48rem) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

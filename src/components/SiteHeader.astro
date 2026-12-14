@@ -1,0 +1,126 @@
+---
+// Barre du haut commune à toutes les pages : logo « G. » animé et navigation.
+import { site } from '../data/site';
+import gBody from '../assets/cv/g-body.svg';
+import gDot from '../assets/cv/g-dot.svg';
+
+interface Props {
+  /** true sur l'accueil : les liens pointent vers les sections de la page */
+  home?: boolean;
+  /** rubrique en cours, pour marquer le lien actif */
+  current?: 'projets';
+}
+
+const { home = false, current } = Astro.props;
+const base = home ? '' : '/';
+const links = [
+  { href: '/realisations/', label: 'Projets', active: current === 'projets' },
+  { href: `${base}#expertises`, label: 'Expertises' },
+  { href: `${base}#parcours`, label: 'Parcours' },
+  { href: '#contact', label: 'Contact' },
+];
+const vars = `--g-body: url("${gBody.src}"); --g-dot: url("${gDot.src}")`;
+---
+
+<header class="topbar wrap" style={vars}>
+  <a class="logo" href="/" aria-label={`${site.name}, accueil`}>
+    <span class="mask logo-body" aria-hidden="true"></span>
+    <span class="mask logo-dot" aria-hidden="true"></span>
+  </a>
+  <nav aria-label="Navigation principale">
+    <ul>
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href} aria-current={l.active ? 'page' : undefined}>
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .topbar {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.25rem;
+  }
+
+  .logo {
+    position: relative;
+    display: block;
+    flex: none;
+    width: 2.75rem;
+    aspect-ratio: 77 / 67;
+    color: var(--navy);
+  }
+
+  .logo .mask {
+    position: absolute;
+    inset: 0;
+  }
+
+  .logo-body {
+    --mask: var(--g-body);
+    transform-origin: 42% 55%;
+  }
+
+  .logo-dot {
+    --mask: var(--g-dot);
+    transform-origin: 91% 88%;
+  }
+
+  /* Au survol : le G pivote puis revient avec un effet ressort, le point rebondit */
+  .logo:hover .logo-body,
+  .logo:focus-visible .logo-body {
+    animation: logo-spin 0.75s cubic-bezier(0.3, 0.6, 0.3, 1);
+  }
+
+  .logo:hover .logo-dot,
+  .logo:focus-visible .logo-dot {
+    animation: logo-bounce 0.6s cubic-bezier(0.3, 0.6, 0.3, 1) 0.12s;
+  }
+
+  @keyframes logo-spin {
+    0% { rotate: 0deg; }
+    40% { rotate: -24deg; }
+    70% { rotate: 7deg; }
+    100% { rotate: 0deg; }
+  }
+
+  @keyframes logo-bounce {
+    0%, 100% { translate: 0 0; scale: 1; }
+    35% { translate: 0 -38%; scale: 1.1; }
+    60% { translate: 0 0; scale: 0.92 1.05; }
+    80% { translate: 0 -10%; }
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.25rem clamp(0.9rem, 3vw, 2.25rem);
+    list-style: none;
+    padding: 0;
+  }
+
+  nav a {
+    font-weight: 500;
+    text-decoration: none;
+    padding-block: 0.4rem;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+    transition: background-size 0.25s;
+  }
+
+  nav a:hover,
+  nav a[aria-current='page'] {
+    background-size: 100% 1.5px;
+  }
+</style>

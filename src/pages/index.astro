@@ -1,5 +1,9 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteContact from '../components/SiteContact.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import {
   site,
   pitch,
@@ -12,14 +16,11 @@ import {
   personnalite,
 } from '../data/site';
 import signature from '../assets/cv/signature.svg';
-import gBody from '../assets/cv/g-body.svg';
-import gDot from '../assets/cv/g-dot.svg';
 
-const vars = [
-  `--g-url: url("${signature.src}")`,
-  `--g-body: url("${gBody.src}")`,
-  `--g-dot: url("${gDot.src}")`,
-].join(';');
+const vars = `--g-url: url("${signature.src}")`;
+const projets = (await getCollection('realisations', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
 const years = (d?: string) => d?.split('/').pop();
 ---
 
@@ -31,19 +32,7 @@ const years = (d?: string) => d?.split('/').pop();
          pendant le défilement, puis s'efface à l'arrivée de la section Parcours. -->
     <span class="bg-g" aria-hidden="true" data-bg-g><span class="g-mark"></span></span>
 
-    <header class="topbar wrap">
-      <a class="logo" href="/" aria-label={`${site.name}, accueil`}>
-        <span class="mask logo-body" aria-hidden="true"></span>
-        <span class="mask logo-dot" aria-hidden="true"></span>
-      </a>
-      <nav aria-label="Navigation principale">
-        <ul>
-          <li><a href="#expertises">Expertises</a></li>
-          <li><a href="#parcours">Parcours</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </header>
+    <SiteHeader home />
 
     <main id="contenu">
       <!-- En-tête -->
@@ -100,6 +89,19 @@ const years = (d?: string) => d?.split('/').pop();
               ))
             }
           </ul>
+        </div>
+      </section>
+
+      <!-- Projets : accès direct aux réalisations -->
+      <section class="band" id="projets" aria-labelledby="projets-titre">
+        <div class="wrap stack">
+          <div class="section-head">
+            <h2 id="projets-titre" class="section-title">Mes <em>projets</em></h2>
+            <a class="button" href="/realisations/">Voir la rubrique Projets</a>
+          </div>
+          <div class="project-grid">
+            {projets.map((projet) => <ProjectCard projet={projet} />)}
+          </div>
         </div>
       </section>
 
@@ -196,30 +198,7 @@ const years = (d?: string) => d?.split('/').pop();
 
     </main>
 
-    <!-- Contact : bloc bleu foncé, le « G. » en filigrane -->
-    <footer class="contact" id="contact">
-      <span class="g-mark contact-g" aria-hidden="true"></span>
-      <div class="wrap contact-inner">
-        <h2 class="contact-title">Un projet, une mission, <em>une question&nbsp;?</em></h2>
-        <a class="contact-mail" href={`mailto:${site.email}`}>
-          {site.email.split('@')[0]}@<wbr />{site.email.split('@')[1]}
-        </a>
-        <ul class="contact-links">
-          <li><a href={`tel:${site.phoneHref}`}>{site.phone}</a></li>
-          <li><a href={site.cv} download>Télécharger mon CV (PDF)</a></li>
-          {
-            site.linkedin && (
-              <li>
-                <a href={site.linkedin} target="_blank" rel="me noopener">
-                  LinkedIn<span class="visually-hidden"> (nouvel onglet)</span>
-                </a>
-              </li>
-            )
-          }
-        </ul>
-        <p class="contact-foot">{site.name}, {site.role}, {site.city}</p>
-      </div>
-    </footer>
+    <SiteContact />
   </div>
 </Base>
 
@@ -339,81 +318,6 @@ const years = (d?: string) => d?.split('/').pop();
       right: -45vw;
       width: 140vw;
     }
-  }
-
-  /* ---------- Barre du haut et logo ---------- */
-  .topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-block: 1.25rem;
-  }
-
-  .logo {
-    position: relative;
-    display: block;
-    width: 2.75rem;
-    aspect-ratio: 77 / 67;
-    color: var(--navy);
-  }
-
-  .logo .mask {
-    position: absolute;
-    inset: 0;
-  }
-
-  .logo-body {
-    --mask: var(--g-body);
-    transform-origin: 42% 55%;
-  }
-
-  .logo-dot {
-    --mask: var(--g-dot);
-    transform-origin: 91% 88%;
-  }
-
-  /* Au survol : le G pivote puis revient avec un effet ressort, le point rebondit */
-  .logo:hover .logo-body,
-  .logo:focus-visible .logo-body {
-    animation: logo-spin 0.75s cubic-bezier(0.3, 0.6, 0.3, 1);
-  }
-
-  .logo:hover .logo-dot,
-  .logo:focus-visible .logo-dot {
-    animation: logo-bounce 0.6s cubic-bezier(0.3, 0.6, 0.3, 1) 0.12s;
-  }
-
-  @keyframes logo-spin {
-    0% { rotate: 0deg; }
-    40% { rotate: -24deg; }
-    70% { rotate: 7deg; }
-    100% { rotate: 0deg; }
-  }
-
-  @keyframes logo-bounce {
-    0%, 100% { translate: 0 0; scale: 1; }
-    35% { translate: 0 -38%; scale: 1.1; }
-    60% { translate: 0 0; scale: 0.92 1.05; }
-    80% { translate: 0 -10%; }
-  }
-
-  .topbar ul {
-    display: flex;
-    gap: clamp(1rem, 3vw, 2.25rem);
-    list-style: none;
-    padding: 0;
-  }
-
-  .topbar nav a {
-    font-weight: 500;
-    text-decoration: none;
-    padding-block: 0.4rem;
-    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
-    transition: background-size 0.25s;
-  }
-
-  .topbar nav a:hover {
-    background-size: 100% 1.5px;
   }
 
   /* ---------- En-tête ---------- */
@@ -794,67 +698,23 @@ const years = (d?: string) => d?.split('/').pop();
     font-size: 1rem;
   }
 
-  /* ---------- Contact ---------- */
-  .contact {
-    position: relative;
-    overflow: hidden;
-    background: var(--navy);
-    color: var(--light);
-    padding-block: clamp(4rem, 10vw, 7.5rem) 2rem;
-  }
-
-  .contact-g {
-    position: absolute;
-    right: -6vw;
-    bottom: -4vw;
-    width: min(70vw, 44rem);
-    color: #34417f;
-  }
-
-  .contact-title {
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(2.2rem, 5vw, 3.6rem);
-    line-height: 1;
-  }
-
-  .contact-mail {
-    display: inline-block;
-    margin-top: 1.5rem;
-    font-size: clamp(1.6rem, 5vw, 4.25rem);
-    font-weight: 600;
-    letter-spacing: -0.035em;
-    line-height: 1.05;
-    text-decoration: none;
-    background: linear-gradient(currentColor, currentColor) 0 100% / 0 3px no-repeat;
-    padding-bottom: 0.1em;
-    transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-
-  .contact-mail:hover {
-    background-size: 100% 3px;
-    color: var(--white);
-  }
-
-  .contact-links {
-    list-style: none;
-    padding: 0;
-    margin-top: 2.5rem;
+  /* ---------- Projets ---------- */
+  .section-head {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem 2.5rem;
-    font-size: 1.2rem;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
   }
 
-  .contact-links a:hover {
-    color: var(--white);
+  .project-grid {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2rem);
   }
 
-  .contact-foot {
-    margin-top: clamp(4rem, 10vw, 6rem);
-    padding-top: 1.25rem;
-    border-top: 1px solid #3d4a88;
-    font-size: 0.9rem;
-    color: #b4bbdb;
+  @media (min-width: 48rem) {
+    .project-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 </style>

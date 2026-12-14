@@ -1,0 +1,101 @@
+---
+// Bloc contact commun à toutes les pages : fond bleu foncé, « G. » en filigrane.
+import { site } from '../data/site';
+import signature from '../assets/cv/signature.svg';
+
+const vars = `--g-url: url("${signature.src}")`;
+---
+
+<footer class="contact" id="contact" style={vars}>
+  <span class="g-mark contact-g" aria-hidden="true"></span>
+  <div class="wrap contact-inner">
+    <h2 class="contact-title">Un projet, une mission, <em>une question&nbsp;?</em></h2>
+    <a class="contact-mail" href={`mailto:${site.email}`}>
+      {site.email.split('@')[0]}@<wbr />{site.email.split('@')[1]}
+    </a>
+    <ul class="contact-links">
+      <li><a href={`tel:${site.phoneHref}`}>{site.phone}</a></li>
+      <li><a href={site.cv} download>Télécharger mon CV (PDF)</a></li>
+      {
+        site.linkedin && (
+          <li>
+            <a href={site.linkedin} target="_blank" rel="me noopener">
+              LinkedIn<span class="visually-hidden"> (nouvel onglet)</span>
+            </a>
+          </li>
+        )
+      }
+    </ul>
+    <p class="contact-foot">{site.name}, {site.role}, {site.city}</p>
+  </div>
+</footer>
+
+<style>
+  .contact {
+    position: relative;
+    overflow: hidden;
+    background: var(--navy);
+    color: var(--light);
+    padding-block: clamp(4rem, 10vw, 7.5rem) 2rem;
+  }
+
+  .contact-g {
+    position: absolute;
+    right: -6vw;
+    bottom: -4vw;
+    width: min(70vw, 44rem);
+    color: #34417f;
+  }
+
+  .contact-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1;
+  }
+
+  .contact-mail {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-size: clamp(1.6rem, 5vw, 4.25rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 3px no-repeat;
+    padding-bottom: 0.1em;
+    transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .contact-mail:hover {
+    background-size: 100% 3px;
+    color: var(--white);
+  }
+
+  .contact-links {
+    list-style: none;
+    padding: 0;
+    margin-top: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2.5rem;
+    font-size: 1.2rem;
+  }
+
+  .contact-links a:hover {
+    color: var(--white);
+  }
+
+  .contact-foot {
+    margin-top: clamp(4rem, 10vw, 6rem);
+    padding-top: 1.25rem;
+    border-top: 1px solid #3d4a88;
+    font-size: 0.9rem;
+    color: #b4bbdb;
+  }
+</style>
