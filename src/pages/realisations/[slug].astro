@@ -191,11 +191,11 @@ const fullTitle = p.titleEnd ? `${p.title} ${p.titleEnd}` : p.title;
         )
       }
 
-      <!-- Livrables : une section par livrable, en alternant blanc et bleu -->
+      <!-- Livrables : une section par livrable, toutes sur fond blanc -->
       {
         p.deliverables?.map((l, i) => (
           <section
-            class:list={['band', { 'band--white': i % 2 === 0 }]}
+            class="band band--white"
             aria-labelledby={`livrable-${i}`}
           >
             <div class="wrap stack">
@@ -269,6 +269,11 @@ const fullTitle = p.titleEnd ? `${p.title} ${p.titleEnd}` : p.title;
 
   .band--white {
     background: var(--white);
+  }
+
+  /* Deux sections blanches qui se suivent forment un seul bloc */
+  .band--white + .band--white {
+    padding-top: 0;
   }
 
   .split {
