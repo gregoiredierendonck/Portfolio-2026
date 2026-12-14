@@ -1,0 +1,88 @@
+# Réalisation tirée du book personnel « Promod ».
+# Le nom du fichier donne l'adresse de la page : /realisations/promod/
+client: Promod
+logo:
+  src: ./images/promod/logo.png
+  alt: Promod
+title: Refonte du site e-commerce
+titleEnd: de Promod
+role: Lead UX / UI Design
+mission: Refonte e-commerce
+order: 4
+
+cover:
+  src: ./images/promod/livrable-p6.jpg
+  alt: Nouvelle fiche produit Promod, sur desktop et sur mobile
+  caption: Nouvelle fiche produit, desktop et mobile
+
+intro:
+  - Le site de Promod était un site reconnu du secteur e-commerce, mais il montrait des signes de faiblesse en matière de performance commerciale et technique.
+  - Promod m’a fait confiance pour la refonte de son site, avec des objectifs clairs d’amélioration de sa performance commerciale et de sa modernité.
+
+challenge: Proposer une méthodologie permettant de refondre un site à fort trafic et à forte performance commerciale, sans prendre le risque de nuire à ces performances.
+
+method:
+  intro: Afin de garantir, à chaque étape du projet, une amélioration des performances commerciales du site, la méthodologie suivante a été proposée aux équipes Promod.
+  steps:
+    - title: Tests utilisateurs sur le site existant
+      text: afin de mieux cibler ses points forts et ses points faibles.
+    - title: Conception des systèmes de navigation
+      text: et des principaux templates de page du site.
+    - title: Tests utilisateurs
+      text: pour valider les grands partis pris de conception.
+    - title: Design UI et direction artistique
+      text: de la nouvelle solution.
+    - title: Tests utilisateurs
+      text: sur prototype riche.
+    - title: Conception des KPI à auditer et des tests A/B
+      text: à mener lors de la mise en ligne de la nouvelle solution.
+  outro: Sur la base de cette méthodologie, un chiffrage détaillé ainsi qu’un planning précis ont ensuite été établis.
+  image:
+    src: ./images/promod/methodologie.jpg
+    alt: Observation d’un test utilisateurs à travers une vitre
+
+details:
+  - title: Tests utilisateurs
+    titleEnd: sur le site existant
+    objective: Comprendre le comportement des utilisateurs actuels, et identifier les points faibles et les points forts du site.
+    text:
+      - 12 tests utilisateurs de 45 minutes ont été réalisés avec des profils correspondant aux différents personae de Promod, en mixant leurs habitudes sur le site, afin de comprendre les forces et les faiblesses de la solution actuelle.
+    image:
+      src: ./images/promod/detail-1.jpg
+      alt: Test utilisateurs mené en face à face sur le site existant
+  - title: Tests utilisateurs
+    titleEnd: en cours de conception
+    objective: Vérifier que les partis pris de conception répondent aux attentes et aux besoins des utilisateurs finaux, avant d’investir un temps important dans le projet.
+    text:
+      - 8 tests utilisateurs de 45 minutes ont été réalisés sur la base d’un prototype wireframe rassemblant les grands partis pris de conception (principaux templates du site et systèmes de navigation).
+      - Cette étape a permis de s’assurer que ces partis pris étaient adoptés, et de réajuster la conception avant de consacrer un temps important au design de l’ensemble des pages du site.
+    image:
+      src: ./images/promod/detail-2.jpg
+      alt: Test utilisateurs d’un prototype sur smartphone, filmé par une caméra de test
+  - title: Conception des KPI et des tests A/B
+    titleEnd: pour la mise en ligne
+    objective: Mettre en place des critères permettant de contrôler de manière certaine les performances de la nouvelle solution.
+    text:
+      - Un travail a été mené pour définir précisément les KPI à contrôler lors de la mise en ligne, afin de s’assurer que la nouvelle solution ne présente pas de résultats négatifs, et qu’aucun effet de bord n’apparaisse, même avec une meilleure performance des pages clés.
+      - Une feuille de route de tests A/B a également été établie, avec des KPI ciblés.
+    image:
+      src: ./images/promod/detail-3.jpg
+      alt: Prise de notes dans un carnet pendant une séance d’analyse
+
+# Chaque livrable forme une section en fin de page, dans cet ordre.
+deliverables:
+  - title: La fiche
+    titleEnd: produit
+    src: ./images/promod/livrable-p6.jpg
+    alt: Nouvelle fiche produit Promod, sur desktop et sur mobile
+    caption: Nouvelle fiche produit, desktop et mobile
+  - title: Le parcours
+    titleEnd: mobile
+    src: ./images/promod/livrable-p7.jpg
+    alt: Écrans mobiles de liste de produits, de filtres, de panier et de choix du relais colis
+    caption: Liste de produits, filtres, panier et choix du relais colis sur mobile
+  - title: Les templates
+    titleEnd: du site
+    src: ./images/promod/livrable-p8.jpg
+    alt: Aperçu des principaux templates du nouveau site Promod
+    caption: Principaux templates du nouveau site, des pages éditoriales à l’espace fidélité

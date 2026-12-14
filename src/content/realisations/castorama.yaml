@@ -1,0 +1,79 @@
+# Réalisation tirée du book personnel « Castorama ».
+# Le nom du fichier donne l'adresse de la page : /realisations/castorama/
+client: Castorama
+logo:
+  src: ./images/castorama/logo.png
+  alt: Castorama
+title: Refonte de la taxonomie du catalogue
+titleEnd: et de la navigation principale
+role: Lead UX / UI Design
+mission: Recherche utilisateur
+order: 3
+
+cover:
+  src: ./images/castorama/livrable-p7.jpg
+  alt: Version gagnante du menu de navigation Castorama, sur desktop et sur mobile
+  caption: Version gagnante du menu de navigation, desktop et mobile
+
+intro:
+  - Castorama avait réalisé un travail de refonte de son menu de navigation principale en concevant trois versions de celui-ci, et a fait appel à moi pour identifier la version la plus performante auprès d’utilisateurs réels.
+  - Après audit, nous avons observé une variante largement gagnante, mais à l’origine d’un problème de guidage utilisateur.
+  - Nous avons donc proposé à Castorama de repenser la taxonomie de son catalogue afin d’aboutir à une version finale performante.
+
+challenge: Sur la base d’un projet simple, savoir identifier les conséquences négatives d’une solution gagnante, et proposer une méthodologie pour rectifier le tir.
+
+method:
+  groups:
+    - text: La première étape du projet a été de tester, auprès d’utilisateurs, trois versions du menu de navigation principale afin de déterminer la version la plus performante.
+      steps:
+        - title: Test utilisateurs qualitatif
+          text: avec comparaison des trois versions, pour comprendre la finesse des comportements.
+        - title: Test utilisateurs quantitatif
+          text: avec comparaison des trois versions, pour observer sur un large panel l’efficacité de chacune.
+    - text: Après analyse, nous avons observé une version gagnante, mais pour laquelle la taxonomie actuelle du catalogue n’était pas adaptée. Malgré une ergonomie efficace, cette version présentait donc des résultats négatifs. Nous avons alors réadapté la méthodologie initiale.
+      steps:
+        - title: Tri de cartes qualitatif
+          text: afin de comprendre les logiques de classement des utilisateurs.
+        - title: Tri de cartes quantitatif
+          text: afin d’observer, par la loi des grands nombres, les différents regroupements réalisés.
+  outro: Sur la base de cette méthodologie, un chiffrage détaillé ainsi qu’un planning précis ont ensuite été établis.
+  image:
+    src: ./images/castorama/methodologie.jpg
+    alt: Animation d’une session de restitution devant les équipes
+
+details:
+  - title: Test utilisateurs de comparaison de design
+    titleEnd: qualitatif et quantitatif
+    objective: Définir une version gagnante entre les différentes options proposées.
+    text:
+      - Nous avons fait cohabiter des tests utilisateurs qualitatifs et quantitatifs afin d’observer et de comprendre, dans la comparaison des options proposées, les différents comportements adoptés, mais aussi de tirer des statistiques sur un grand nombre d’utilisateurs. Cette approche nous a permis de donner des résultats précis, et de pouvoir les expliquer finement.
+    image:
+      src: ./images/castorama/detail-1.jpg
+      alt: Test utilisateurs sur smartphone, filmé par une caméra de test
+  - title: Tri de cartes
+    titleEnd: pour définir la taxonomie du catalogue
+    objective: Comprendre la logique des utilisateurs cibles dans l’organisation d’un catalogue complexe.
+    text:
+      - Nous avons réalisé un tri de cartes sur un large nombre de produits afin de comprendre la logique de la cible dans les regroupements de produits. Cette approche nous a permis d’orienter Castorama vers une organisation du menu différente de sa propre logique interne, et plus adaptée à celle du public ciblé.
+      - Elle a ainsi permis de sécuriser la mise en place du nouveau système de navigation, en réduisant les risques de manque de guidage dans le menu.
+    image:
+      src: ./images/castorama/detail-2.jpg
+      alt: Cartes produits utilisées pour le tri de cartes
+
+# Chaque livrable forme une section en fin de page, dans cet ordre.
+deliverables:
+  - title: L’analyse
+    titleEnd: du tri de cartes
+    src: ./images/castorama/livrable-p5.jpg
+    alt: Dendrogramme et matrice de regroupements issus de l’outil d’analyse du tri de cartes
+    caption: Interface d’analyse de l’outil de tri de cartes (via l’outil provenbyusers.com)
+  - title: La version
+    titleEnd: initiale
+    src: ./images/castorama/livrable-p6.jpg
+    alt: Menu de navigation initial de Castorama, sur desktop et sur mobile
+    caption: Version initiale du menu de navigation, desktop et mobile
+  - title: La version
+    titleEnd: gagnante
+    src: ./images/castorama/livrable-p7.jpg
+    alt: Version gagnante du menu de navigation Castorama, sur desktop et sur mobile
+    caption: Version gagnante du menu de navigation, desktop et mobile

@@ -142,13 +142,27 @@ const fullTitle = p.titleEnd ? `${p.title} ${p.titleEnd}` : p.title;
               </div>
               <div class="text">
                 {p.method.intro && <p>{p.method.intro}</p>}
-                <ol class="steps">
-                  {p.method.steps.map((s) => (
-                    <li>
-                      <strong>{s.title}</strong> {s.text}
-                    </li>
-                  ))}
-                </ol>
+                {p.method.steps && (
+                  <ol class="steps">
+                    {p.method.steps.map((s) => (
+                      <li>
+                        <strong>{s.title}</strong> {s.text}
+                      </li>
+                    ))}
+                  </ol>
+                )}
+                {p.method.groups?.map((g) => (
+                  <>
+                    {g.text && <p>{g.text}</p>}
+                    <ol class="steps">
+                      {g.steps.map((s) => (
+                        <li>
+                          <strong>{s.title}</strong> {s.text}
+                        </li>
+                      ))}
+                    </ol>
+                  </>
+                ))}
                 {p.method.outro && <p>{p.method.outro}</p>}
               </div>
             </div>
@@ -415,9 +429,12 @@ const fullTitle = p.titleEnd ? `${p.title} ${p.titleEnd}` : p.title;
     font-weight: 500;
   }
 
+  /* Les logos tiennent dans la même boîte, qu'ils soient larges ou carrés */
   .client-logo {
-    width: clamp(10rem, 18vw, 13rem);
+    width: auto;
     height: auto;
+    max-width: clamp(10rem, 18vw, 13rem);
+    max-height: clamp(3.5rem, 6vw, 4.5rem);
     margin-bottom: clamp(1rem, 2.5vw, 1.75rem);
   }
 

@@ -1,0 +1,77 @@
+# Réalisation tirée du book personnel « Thales ».
+# Le nom du fichier donne l'adresse de la page : /realisations/thales/
+client: Thales Group
+logo:
+  src: ./images/thales/logo.png
+  alt: Thales
+title: Refonte d’un outil métier
+titleEnd: technique et complexe
+role: Lead UX / UI Design
+mission: Refonte d’outil métier
+order: 1
+
+cover:
+  src: ./images/thales/livrable-p5.jpg
+  alt: Comparaison entre la version initiale et la nouvelle version de l’écran de pilotage budgétaire, avec les principales améliorations annotées
+  caption: Version initiale et nouvelle version de l’écran de pilotage budgétaire
+
+intro:
+  - Fire Forecast est un outil interne au groupe Thales qui permet aux gestionnaires de projet de piloter leurs budgets en y affectant différentes dépenses (ressources, dépenses externes et internes…).
+  - Utilisé par l’ensemble des gestionnaires du groupe, cet outil posait des problèmes de performance, de rapidité d’exécution des tâches et d’accessibilité, et plusieurs fonctionnalités majeures y manquaient.
+  - C’est dans ce cadre que Thales m’a fait confiance pour l’accompagner dans la refonte de cet outil.
+
+challenge: Penser une méthodologie permettant de proposer une conception viable pour un outil complexe et technique, dont l’usage métier ne sera jamais complètement maîtrisé par le designer.
+
+method:
+  intro: La première étape du projet a consisté à définir la méthodologie la plus adaptée pour identifier les attentes et les besoins des utilisateurs actuels et futurs de l’outil, tout en analysant les points forts de la solution existante.
+  steps:
+    - title: Entretiens individuels
+      text: d’une heure autour de l’outil avec des utilisateurs actuels, en intégrant à la fois des profils expérimentés et des profils débutants.
+    - title: Benchmark
+      text: d’outils concurrents ou similaires à la solution visée.
+    - title: Conception d’une nouvelle version de l’outil,
+      text: conservant les atouts de l’existant tout en apportant des réponses efficaces aux besoins identifiés.
+    - title: Ateliers de co-conception
+      text: réunissant des profils utilisateurs, des chefs de projet et des membres des équipes techniques et commerciales, afin de challenger et d’enrichir la première proposition de conception.
+    - title: Tests utilisateurs
+      text: sur un prototype avancé, auprès de profils aux niveaux d’expertise variés, afin d’évaluer la pertinence et l’efficacité des solutions retenues.
+  outro: Sur la base de cette méthodologie, un chiffrage détaillé ainsi qu’un planning précis ont ensuite été établis.
+  image:
+    src: ./images/thales/methodologie.jpg
+    alt: Présentation de l’outil devant un écran lors d’un atelier
+
+details:
+  - title: Entretiens individuels
+    titleEnd: avec la cible finale
+    objective: Comprendre finement les attentes et les besoins de la cible finale de l’outil, et identifier ce qui fonctionne bien ou mal dans l’outil actuel.
+    text:
+      - 10 entretiens individuels d’une heure ont été réalisés avec des utilisateurs actuels, face à l’outil et dans les locaux de Thales, en intégrant à la fois des profils expérimentés et des profils débutants. Cette étape a permis de comprendre les difficultés de ces utilisateurs dans leur usage quotidien de l’outil.
+    image:
+      src: ./images/thales/detail-1.jpg
+      alt: Entretien individuel face à l’outil sur ordinateur portable
+  - title: Ateliers de co-conception
+    titleEnd: avec les parties prenantes
+    objective: Fédérer les différentes parties prenantes autour du projet de refonte, et co-concevoir ensemble la solution finale.
+    text:
+      - 4 ateliers de co-conception de deux heures ont été proposés à l’équipe projet, réunissant à une même table les différentes équipes métier (gestion, technique, commerciale…) sur la base d’écrans réalisés en amont. L’objectif était de rassembler les contraintes et les attentes de chacun afin d’affiner, étape après étape, la conception du projet.
+    image:
+      src: ./images/thales/detail-2.jpg
+      alt: Participants à un atelier de co-conception échangeant autour d’un écran
+
+# Chaque livrable forme une section en fin de page, dans cet ordre.
+deliverables:
+  - title: Avant,
+    titleEnd: après
+    src: ./images/thales/livrable-p5.jpg
+    alt: Comparaison entre la version initiale et la nouvelle version de l’écran de pilotage budgétaire, avec les principales améliorations annotées
+    caption: Version initiale et nouvelle version de l’écran de pilotage budgétaire, avec l’ensemble des raccourcis et systèmes de navigation clavier
+  - title: La navigation
+    titleEnd: par projet
+    src: ./images/thales/livrable-p6.jpg
+    alt: Page listant les projets du gestionnaire connecté, comparée à la version initiale
+    caption: Page de navigation vers les différents projets du gestionnaire connecté
+  - title: Les fonctionnalités
+    titleEnd: clés
+    src: ./images/thales/livrable-p7.jpg
+    alt: Panel de détail des budgets, ajout de ressources à la volée et gestion des commentaires
+    caption: Panel des budgets du projet, ajout de nouvelles ressources « à la volée » et gestion des commentaires entre collaborateurs

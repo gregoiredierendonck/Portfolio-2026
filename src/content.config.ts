@@ -52,7 +52,17 @@ const realisations = defineCollection({
       method: z
         .object({
           intro: z.string().optional(),
-          steps: z.array(z.object({ title: z.string(), text: z.string() })),
+          // soit une seule liste d'étapes…
+          steps: z.array(z.object({ title: z.string(), text: z.string() })).optional(),
+          // …soit plusieurs groupes (un texte d'introduction + des étapes)
+          groups: z
+            .array(
+              z.object({
+                text: z.string().optional(),
+                steps: z.array(z.object({ title: z.string(), text: z.string() })),
+              }),
+            )
+            .optional(),
           outro: z.string().optional(),
           image: visuel.optional(),
         })
