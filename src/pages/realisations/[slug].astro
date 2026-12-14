@@ -53,7 +53,14 @@ const fullTitle = p.titleEnd ? `${p.title} ${p.titleEnd}` : p.title;
         <span class="g-mark hero-g" aria-hidden="true"></span>
         <div class="wrap">
           <a class="back" href="/">Retour à l’accueil</a>
-          <p class="client">{p.client}</p>
+          <div class="hero-head">
+          {
+            p.logo ? (
+              <Image class="client-logo" src={p.logo.src} alt={p.logo.alt} widths={[300, 600]} sizes="13rem" loading="eager" />
+            ) : (
+              <p class="client">{p.client}</p>
+            )
+          }
           <h1>
             {p.title}
             {p.titleEnd && <em>{p.titleEnd}</em>}
@@ -76,6 +83,7 @@ const fullTitle = p.titleEnd ? `${p.title} ${p.titleEnd}` : p.title;
               <dd>{p.date}</dd>
             </div>
           </dl>
+          </div>
         </div>
       </section>
 
@@ -384,9 +392,22 @@ const fullTitle = p.titleEnd ? `${p.title} ${p.titleEnd}` : p.title;
     font-size: 0.95rem;
   }
 
+  /* Logo et titre centrés */
+  .hero-head {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+
   .client {
     font-size: clamp(1.2rem, 2.2vw, 1.6rem);
     font-weight: 500;
+  }
+
+  .client-logo {
+    width: clamp(10rem, 18vw, 13rem);
+    height: auto;
+    margin-bottom: clamp(1rem, 2.5vw, 1.75rem);
   }
 
   h1 {
@@ -408,6 +429,7 @@ const fullTitle = p.titleEnd ? `${p.title} ${p.titleEnd}` : p.title;
   .facts {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 1.25rem clamp(2rem, 5vw, 4rem);
     margin: clamp(2rem, 5vw, 3rem) 0 0;
   }

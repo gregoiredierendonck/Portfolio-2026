@@ -1,6 +1,9 @@
 # Réalisation tirée du book personnel « Norauto ».
 # Le nom du fichier donne l'adresse de la page : /realisations/norauto/
 client: Norauto
+logo:
+  src: ./images/norauto/logo-norauto.png
+  alt: Norauto
 title: Optimisation de l’expérience client
 titleEnd: lors de l’entretien d’un véhicule
 date: Mai 2024

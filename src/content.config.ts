@@ -38,6 +38,7 @@ const realisations = defineCollection({
     const visuel = z.object({ src: image(), alt: z.string() });
     return z.object({
       client: z.string(),
+      logo: visuel.optional(), // logo du client, affiché à la place de son nom
       title: z.string(), // première partie du titre, en romain
       titleEnd: z.string().optional(), // suite du titre, en italique
       date: z.string(),
