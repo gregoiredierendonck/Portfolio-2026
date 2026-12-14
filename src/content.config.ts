@@ -68,7 +68,15 @@ const realisations = defineCollection({
           }),
         )
         .optional(),
-      deliverables: z.array(visuel.extend({ caption: z.string().optional() })).optional(),
+      deliverables: z
+        .array(
+          visuel.extend({
+            title: z.string().optional(), // titre de la section, en romain
+            titleEnd: z.string().optional(), // suite du titre, en italique
+            caption: z.string().optional(),
+          }),
+        )
+        .optional(),
     });
   },
 });

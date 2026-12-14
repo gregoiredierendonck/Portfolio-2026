@@ -191,23 +191,25 @@ const fullTitle = p.titleEnd ? `${p.title} ${p.titleEnd}` : p.title;
         )
       }
 
-      <!-- Livrables (fond blanc) -->
+      <!-- Livrables : une section par livrable, en alternant blanc et bleu -->
       {
-        p.deliverables && (
-          <section class="band band--white" aria-labelledby="livrables-titre">
+        p.deliverables?.map((l, i) => (
+          <section
+            class:list={['band', { 'band--white': i % 2 === 0 }]}
+            aria-labelledby={`livrable-${i}`}
+          >
             <div class="wrap stack">
-              <h2 id="livrables-titre" class="section-title">
-                Le matériel <em>d’atelier</em>
+              <h2 id={`livrable-${i}`} class="section-title">
+                {l.title ?? 'Livrable'}
+                {l.titleEnd && <em> {l.titleEnd}</em>}
               </h2>
-              {p.deliverables.map((l) => (
-                <figure class="deliverable">
-                  <Image src={l.src} alt={l.alt} widths={[800, 1400, 2400]} sizes="(min-width: 80rem) 71rem, 100vw" />
-                  {l.caption && <figcaption>{l.caption}</figcaption>}
-                </figure>
-              ))}
+              <figure class="deliverable">
+                <Image src={l.src} alt={l.alt} widths={[800, 1400, 2400]} sizes="(min-width: 80rem) 71rem, 100vw" />
+                {l.caption && <figcaption>{l.caption}</figcaption>}
+              </figure>
             </div>
           </section>
-        )
+        ))
       }
 
       <nav class="band next" aria-label="Suite de la visite">
@@ -582,10 +584,6 @@ const fullTitle = p.titleEnd ? `${p.title} ${p.titleEnd}` : p.title;
     margin: 0;
     display: grid;
     gap: 0.9rem;
-  }
-
-  .deliverable + .deliverable {
-    margin-top: clamp(1.5rem, 4vw, 3rem);
   }
 
   .deliverable img {

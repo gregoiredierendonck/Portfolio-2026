@@ -59,7 +59,15 @@ details:
       src: ./images/norauto/atelier-co-conception.jpg
       alt: Équipes Norauto réunies en atelier de co-conception, devant des murs de post-it
 
+# Chaque livrable forme une section en fin de page, dans cet ordre.
 deliverables:
-  - src: ./images/norauto/materiel-atelier.jpg
+  - title: Le matériel
+    titleEnd: d’atelier
+    src: ./images/norauto/materiel-atelier.jpg
     alt: Cartes « freins » et fiches d’idéation utilisées pendant l’atelier de co-conception
     caption: Matériel réalisé pour l’atelier de co-conception, cartes « freins » et fiches d’idéation utilisateur final
+  - title: La cartographie
+    titleEnd: globale
+    src: ./images/norauto/cartographie.jpg
+    alt: Cartographie globale du service mise en relation avec l’expérience vécue par l’utilisateur, et pistes de solutions associées
+    caption: Cartographie globale du service proposé, mise en relation avec l’expérience utilisateur vécue
