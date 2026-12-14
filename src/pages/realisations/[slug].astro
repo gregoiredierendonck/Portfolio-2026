@@ -78,10 +78,14 @@ const fullTitle = p.titleEnd ? `${p.title} ${p.titleEnd}` : p.title;
                 </div>
               )
             }
-            <div>
-              <dt>Date</dt>
-              <dd>{p.date}</dd>
-            </div>
+            {
+              p.date && (
+                <div>
+                  <dt>Date</dt>
+                  <dd>{p.date}</dd>
+                </div>
+              )
+            }
           </dl>
           </div>
         </div>

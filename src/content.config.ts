@@ -41,7 +41,7 @@ const realisations = defineCollection({
       logo: visuel.optional(), // logo du client, affiché à la place de son nom
       title: z.string(), // première partie du titre, en romain
       titleEnd: z.string().optional(), // suite du titre, en italique
-      date: z.string(),
+      date: z.string().optional(), // sans date, la mention n'apparaît pas
       role: z.string(),
       mission: z.string().optional(),
       order: z.number(),
