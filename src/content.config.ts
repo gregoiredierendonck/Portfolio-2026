@@ -30,4 +30,46 @@ const projets = defineCollection({
   },
 });
 
-export const collections = { projets };
+// Réalisations tirées des books personnels : un fichier YAML par projet dans
+// src/content/realisations/. norauto.yaml → /realisations/norauto/
+const realisations = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/realisations' }),
+  schema: ({ image }) => {
+    const visuel = z.object({ src: image(), alt: z.string() });
+    return z.object({
+      client: z.string(),
+      title: z.string(), // première partie du titre, en romain
+      titleEnd: z.string().optional(), // suite du titre, en italique
+      date: z.string(),
+      role: z.string(),
+      mission: z.string().optional(),
+      order: z.number(),
+      draft: z.boolean().optional(), // true = page non générée
+      cover: visuel.extend({ caption: z.string().optional() }),
+      intro: z.array(z.string()),
+      challenge: z.string().optional(),
+      method: z
+        .object({
+          intro: z.string().optional(),
+          steps: z.array(z.object({ title: z.string(), text: z.string() })),
+          outro: z.string().optional(),
+          image: visuel.optional(),
+        })
+        .optional(),
+      details: z
+        .array(
+          z.object({
+            title: z.string(),
+            titleEnd: z.string().optional(),
+            objective: z.string().optional(),
+            text: z.array(z.string()),
+            image: visuel.optional(),
+          }),
+        )
+        .optional(),
+      deliverables: z.array(visuel.extend({ caption: z.string().optional() })).optional(),
+    });
+  },
+});
+
+export const collections = { projets, realisations };

@@ -1,0 +1,62 @@
+# Réalisation tirée du book personnel « Norauto ».
+# Le nom du fichier donne l'adresse de la page : /realisations/norauto/
+client: Norauto
+title: Optimisation de l’expérience client
+titleEnd: lors de l’entretien d’un véhicule
+date: Mai 2024
+role: Lead UX Research
+mission: Service design
+order: 1
+
+cover:
+  src: ./images/norauto/cartographie.jpg
+  alt: Cartographie du parcours client Norauto, de la recherche du besoin à l’archivage des documents, avec la courbe d’émotion et les freins identifiés à chaque étape
+  caption: Cartographie globale du service proposé, mise en relation avec l’expérience utilisateur vécue
+
+intro:
+  - Les équipes Norauto France souhaitaient renforcer leur coordination afin de proposer à leurs clients une expérience plus fluide et qualitative dans le cadre de l’entretien de leur véhicule.
+  - Elles nous ont ainsi confié une mission de service design visant à cartographier les processus existants et à analyser l’expérience globale des utilisateurs. L’objectif était également de fédérer les différentes équipes projet autour d’une vision commune et de co-construire des solutions concrètes pour améliorer durablement l’expérience client.
+
+challenge: Décrypter et cartographier un parcours client complexe. Fédérer les différentes équipes projet autour d’une vision commune et de solutions concrètes d’amélioration.
+
+method:
+  intro: Afin d’appréhender au mieux les processus internes existants et de disposer d’une vision globale de l’expérience client, il était essentiel de définir une méthodologie structurée, associant phases d’observation, analyse et collaboration.
+  steps:
+    - title: Observations et entretiens terrain
+      text: auprès d’utilisateurs, directement au sein des ateliers Norauto, afin de mieux comprendre leurs pratiques et leurs attentes.
+    - title: Focus group
+      text: réunissant des participants ayant récemment réalisé une prestation d’entretien de véhicule ou ayant un projet à court terme dans ce sens.
+    - title: Restitution des apprentissages et cartographie des parcours existants
+      text: pour partager une vision commune des expériences vécues et des principaux enjeux identifiés.
+    - title: Ateliers de co-conception
+      text: réunissant les différentes équipes projet du groupe, afin de faire émerger collectivement des axes d’amélioration et de définir une vision partagée.
+    - title: Conception de maquettes et de prototypes
+      text: pour donner forme aux solutions retenues collectivement et en faciliter la projection.
+  outro: Cette méthodologie a ensuite servi de base à l’élaboration d’un chiffrage détaillé et d’un planning prévisionnel, permettant de cadrer les différentes phases de la mission.
+  image:
+    src: ./images/norauto/atelier-methodologie.jpg
+    alt: Animation d’un atelier devant un mur de post-it présentant le déroulé de la journée
+
+details:
+  - title: Focus group utilisateurs
+    objective: Dresser un état des lieux de l’expérience client actuelle et mieux comprendre les attentes et les besoins des utilisateurs dans le cadre de l’entretien de leur véhicule chez Norauto.
+    text:
+      - Des focus groups ont été organisés auprès de participants ayant récemment réalisé une prestation chez Norauto ou envisageant d’y recourir à court terme.
+      - Ces échanges ont permis d’explorer leur perception des services proposés, d’évaluer leur niveau de satisfaction et d’identifier leurs principales attentes. Ils ont également constitué un temps de réflexion collective pour faire émerger de premières pistes d’amélioration de l’expérience client.
+    image:
+      src: ./images/norauto/focus-group.jpg
+      alt: Observation d’un focus group utilisateurs à travers une vitre sans tain
+  - title: Ateliers de co-conception
+    titleEnd: avec les parties prenantes du groupe
+    objective: Faire émerger collectivement des axes d’amélioration et construire une vision cible partagée.
+    text:
+      - À partir des enseignements issus des travaux précédents, les différentes équipes projet du groupe ont été réunies lors d’un atelier de co-conception.
+      - Ce temps de travail collectif avait pour ambition de partager une compréhension commune de l’expérience actuelle, d’identifier les principaux points de friction et de faire émerger des axes de réflexion à moyen terme. Il a également permis d’explorer collectivement différentes pistes de solutions et d’en formaliser les premières ébauches.
+    image:
+      src: ./images/norauto/atelier-co-conception.jpg
+      alt: Équipes Norauto réunies en atelier de co-conception, devant des murs de post-it
+
+deliverables:
+  - src: ./images/norauto/materiel-atelier.jpg
+    alt: Cartes « freins » et fiches d’idéation utilisées pendant l’atelier de co-conception
+    caption: Matériel réalisé pour l’atelier de co-conception, cartes « freins » et fiches d’idéation utilisateur final
